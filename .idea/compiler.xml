@@ -12,7 +12,6 @@
         <sourceOutputDir name="target/generated-sources/annotations" />
         <sourceTestOutputDir name="target/generated-test-sources/test-annotations" />
         <outputRelativeToContentRoot value="true" />
-        <module name="user-service" />
         <module name="api" />
       </profile>
       <profile name="Annotation profile for backend" enabled="true">
@@ -27,6 +26,7 @@
         </processorPath>
         <module name="map-service" />
         <module name="ai-service" />
+        <module name="user-service" />
       </profile>
     </annotationProcessing>
   </component>
