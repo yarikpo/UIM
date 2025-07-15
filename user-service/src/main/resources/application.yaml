@@ -14,6 +14,8 @@ management:
       base-path: /actuator
 
 spring:
+  main:
+    allow-circular-references: true
   application:
     name: user-application
   servlet:
@@ -29,7 +31,7 @@ spring:
           clientId: ${COGNITO_CLIENT_ID}
           clientSecret: ${COGNITO_CLIENT_SECRET} # hide
   datasource:
-    url: ${USER_SERVICE_DATASOURCE_URL:jdbc:postgresql://localhost:5430/user-service}
+    url: ${USER_SERVICE_DATASOURCE_URL:jdbc:postgresql://localhost:5430/user-service?currentSchema=account}
     username: ${USER_SERVICE_DATASOURCE_USERNAME:postgres}
     password: ${USER_SERVICE_DATASOURCE_PASSWORD:admin}
     driver-class-name: org.postgresql.Driver
@@ -39,6 +41,7 @@ spring:
     properties:
       hibernate.dialect: org.hibernate.dialect.PostgreSQLDialect
       hibernate.jdbc.batch_size: 30
+      hibernate.hibernate.default_schema: account
     open-in-view: false
   liquibase:
     default-schema: account
