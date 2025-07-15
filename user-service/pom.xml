@@ -18,6 +18,7 @@
         <logstash-logback-encoder.version>7.1.1</logstash-logback-encoder.version>
         <maven.compiler.version>3.13.0</maven.compiler.version>
         <spring-openfeign.version>4.2.0</spring-openfeign.version>
+        <fmt-maven-plugin.version>2.25</fmt-maven-plugin.version>
     </properties>
 
     <dependencies>
@@ -166,6 +167,22 @@
                                 <interfaceOnly>true</interfaceOnly>
                             </configOptions>
                         </configuration>
+                    </execution>
+                </executions>
+            </plugin>
+            <plugin>
+                <groupId>com.spotify.fmt</groupId>
+                <artifactId>fmt-maven-plugin</artifactId>
+                <version>${fmt-maven-plugin.version}</version>
+                <configuration>
+                    <style>google</style>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
                     </execution>
                 </executions>
             </plugin>

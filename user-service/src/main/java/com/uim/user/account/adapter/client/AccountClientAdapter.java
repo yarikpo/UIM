@@ -4,5 +4,5 @@ import com.uim.user.account.adapter.client.model.CognitoTokenResponseDto;
 
 public interface AccountClientAdapter {
 
-    CognitoTokenResponseDto getTokenByCode(String code);
+  CognitoTokenResponseDto getTokenByCode(String code);
 }

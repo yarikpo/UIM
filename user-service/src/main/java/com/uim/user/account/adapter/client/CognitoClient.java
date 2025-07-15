@@ -12,10 +12,9 @@ import org.springframework.web.bind.annotation.RequestHeader;
 @FeignClient(name = "cognitoClient", url = "${auth.cognitoUri}")
 public interface CognitoClient {
 
-    @PostMapping(value = "/oauth2/token", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
-    CognitoTokenResponseDto getToken(
-            @RequestHeader(HttpHeaders.AUTHORIZATION) String basicAuth,
-            @RequestHeader(HttpHeaders.CONTENT_TYPE) String contentType,
-            @RequestBody MultiValueMap<String, String> formParams
-    );
+  @PostMapping(value = "/oauth2/token", consumes = MediaType.APPLICATION_FORM_URLENCODED_VALUE)
+  CognitoTokenResponseDto getToken(
+      @RequestHeader(HttpHeaders.AUTHORIZATION) String basicAuth,
+      @RequestHeader(HttpHeaders.CONTENT_TYPE) String contentType,
+      @RequestBody MultiValueMap<String, String> formParams);
 }
