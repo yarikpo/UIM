@@ -20,6 +20,14 @@ spring:
     multipart:
       max-file-size: 100MB
       max-request-size: 100MB
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_Z8krZeKHN/.well-known/jwks.json
+          issuer-uri: https://cognito-idp.eu-central-1.amazonaws.com/eu-central-1_Z8krZeKHN
+          clientId: ${COGNITO_CLIENT_ID}
+          clientSecret: ${COGNITO_CLIENT_SECRET} # hide
   datasource:
     url: ${USER_SERVICE_DATASOURCE_URL:jdbc:postgresql://localhost:5430/user-service}
     username: ${USER_SERVICE_DATASOURCE_USERNAME:postgres}
@@ -47,3 +55,6 @@ logging:
   #    org.springframework.transaction: DEBUG
   config: classpath:log/logback-spring.xml
   format: ${LOGGING_FORMAT:text}
+
+auth:
+  cognitoUri: https://eu-central-1z8krzekhn.auth.eu-central-1.amazoncognito.com

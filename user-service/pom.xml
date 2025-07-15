@@ -17,6 +17,7 @@
         <spring-boot.version>3.4.1</spring-boot.version>
         <logstash-logback-encoder.version>7.1.1</logstash-logback-encoder.version>
         <maven.compiler.version>3.13.0</maven.compiler.version>
+        <spring-openfeign.version>4.2.0</spring-openfeign.version>
     </properties>
 
     <dependencies>
@@ -30,7 +31,25 @@
         </dependency>
         <dependency>
             <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-oauth2-resource-server</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-security</artifactId>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-openfeign</artifactId>
+            <version>${spring-openfeign.version}</version>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
             <artifactId>spring-boot-starter-test</artifactId>
+            <scope>test</scope>
+        </dependency>
+        <dependency>
+            <groupId>org.springframework.security</groupId>
+            <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
         <dependency>
