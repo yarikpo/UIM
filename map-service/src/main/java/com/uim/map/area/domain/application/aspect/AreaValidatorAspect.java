@@ -7,6 +7,4 @@ import org.springframework.stereotype.Component;
 @Component
 @Aspect
 @Slf4j
-public class AreaValidatorAspect {
-
-}
+public class AreaValidatorAspect {}

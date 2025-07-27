@@ -8,8 +8,5 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class PdfGenerator {
 
-    public <T> void generateByPrompt(Prompt<T> prompt) {
-
-    }
-
+  public <T> void generateByPrompt(Prompt<T> prompt) {}
 }

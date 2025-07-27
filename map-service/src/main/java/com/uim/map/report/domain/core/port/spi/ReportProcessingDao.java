@@ -4,5 +4,5 @@ import com.uim.api.report.domain.core.model.Report;
 import com.uim.api.report.domain.core.model.ReportStatus;
 
 public interface ReportProcessingDao {
-    Report updateStatus(Report report, ReportStatus reportStatus);
+  Report updateStatus(Report report, ReportStatus reportStatus);
 }

@@ -8,11 +8,11 @@ import org.mapstruct.MappingTarget;
 
 @Mapper(componentModel = "spring")
 public interface ReportPersistenceMapper {
-    ReportEntity toReportEntity(ReportDto reportDto);
+  ReportEntity toReportEntity(ReportDto reportDto);
 
-    Report toReport(ReportEntity reportEntity);
+  Report toReport(ReportEntity reportEntity);
 
-    void toReportEntity(@MappingTarget ReportEntity reportEntity, ReportDto updateReportDto);
+  void toReportEntity(@MappingTarget ReportEntity reportEntity, ReportDto updateReportDto);
 
-    ReportEntity toReportEntity(Report report);
+  ReportEntity toReportEntity(Report report);
 }

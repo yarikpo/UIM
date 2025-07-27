@@ -7,8 +7,8 @@ import org.springframework.context.annotation.Configuration;
 @Configuration
 public class LayerConfig {
 
-    @Bean
-    public LayerService layerService() {
-        return new LayerService();
-    }
+  @Bean
+  public LayerService layerService() {
+    return new LayerService();
+  }
 }

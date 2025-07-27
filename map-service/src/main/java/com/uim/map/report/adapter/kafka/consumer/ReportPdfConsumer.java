@@ -14,13 +14,13 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class ReportPdfConsumer {
 
-    private final ReportDao reportDao;
+  private final ReportDao reportDao;
 
-    @KafkaListener(topics = "${spring.kafka.topics.pdf-generation-response}",
-            groupId = "${spring.kafka.consumer.group-id}"
-    )
-    public void consume(ConsumerRecord<String, CalculatedReport> reportConsumerRecord) {
-        Report updatedReport = reportDao.updateReport(reportConsumerRecord.value().getReport());
-        log.info("Updated report: {}", updatedReport.toString());
-    }
+  @KafkaListener(
+      topics = "${spring.kafka.topics.pdf-generation-response}",
+      groupId = "${spring.kafka.consumer.group-id}")
+  public void consume(ConsumerRecord<String, CalculatedReport> reportConsumerRecord) {
+    Report updatedReport = reportDao.updateReport(reportConsumerRecord.value().getReport());
+    log.info("Updated report: {}", updatedReport.toString());
+  }
 }

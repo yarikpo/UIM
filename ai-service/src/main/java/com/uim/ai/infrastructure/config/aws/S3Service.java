@@ -12,19 +12,19 @@ import software.amazon.awssdk.services.s3.model.PutObjectRequest;
 @Slf4j
 public class S3Service {
 
-    private final S3Client s3Client;
-    private final AwsConfig awsConfig;
+  private final S3Client s3Client;
+  private final AwsConfig awsConfig;
 
-
-    public String uploadToS3(byte[] pdfBytes, String filename) {
-        PutObjectRequest putRequest = PutObjectRequest.builder()
-                .bucket(awsConfig.getBucket())
-                .key(filename)
-                .contentType("application/pdf")
-                .build();
-        s3Client.putObject(putRequest, RequestBody.fromBytes(pdfBytes));
-        String url = "https://" + awsConfig.getBucket() + ".s3.amazonaws.com/" + filename;
-        log.info("PDF url: {}", url);
-        return url;
-    }
+  public String uploadToS3(byte[] pdfBytes, String filename) {
+    PutObjectRequest putRequest =
+        PutObjectRequest.builder()
+            .bucket(awsConfig.getBucket())
+            .key(filename)
+            .contentType("application/pdf")
+            .build();
+    s3Client.putObject(putRequest, RequestBody.fromBytes(pdfBytes));
+    String url = "https://" + awsConfig.getBucket() + ".s3.amazonaws.com/" + filename;
+    log.info("PDF url: {}", url);
+    return url;
+  }
 }

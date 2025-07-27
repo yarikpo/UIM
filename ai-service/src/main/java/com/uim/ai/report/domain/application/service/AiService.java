@@ -9,11 +9,11 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class AiService {
 
-    private final ChatClient chatClient;
+  private final ChatClient chatClient;
 
-    public <T> Prompt<T> generate(Prompt<T> prompt) {
-        String response = chatClient.prompt(prompt.getPromptInput()).call().content();
-        prompt.setPromptResponse(response);
-        return prompt;
-    }
+  public <T> Prompt<T> generate(Prompt<T> prompt) {
+    String response = chatClient.prompt(prompt.getPromptInput()).call().content();
+    prompt.setPromptResponse(response);
+    return prompt;
+  }
 }

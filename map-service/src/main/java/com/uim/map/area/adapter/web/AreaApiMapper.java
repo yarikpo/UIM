@@ -6,5 +6,5 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface AreaApiMapper {
-    AreaResponse toAreaResponse(Area area);
+  AreaResponse toAreaResponse(Area area);
 }

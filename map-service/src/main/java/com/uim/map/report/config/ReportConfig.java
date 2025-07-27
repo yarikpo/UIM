@@ -12,12 +12,12 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class ReportConfig {
 
-    private final ReportPersistenceAdapter reportDao;
-    private final AreaPersistenceAdapter areaDao;
-    private final LayerPersistenceAdapter layerDao;
+  private final ReportPersistenceAdapter reportDao;
+  private final AreaPersistenceAdapter areaDao;
+  private final LayerPersistenceAdapter layerDao;
 
-    @Bean
-    public ReportService reportService() {
-        return new ReportService(reportDao, areaDao, layerDao);
-    }
+  @Bean
+  public ReportService reportService() {
+    return new ReportService(reportDao, areaDao, layerDao);
+  }
 }

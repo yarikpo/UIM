@@ -1,29 +1,32 @@
 package com.uim.map.area.adapter.persistence.repository;
 
 import com.uim.map.area.adapter.persistence.entity.AreaEntity;
+import java.util.List;
 import org.springframework.data.mongodb.repository.MongoRepository;
 import org.springframework.data.mongodb.repository.Query;
 import org.springframework.data.mongodb.repository.Update;
 
-import java.util.List;
-
 public interface AreaRepository extends MongoRepository<AreaEntity, String> {
 
-    @Query("""
+  @Query(
+      """
             { "_id": ?0, "reportId": null }
             """)
-    @Update("""
+  @Update(
+      """
             { "$set": { "reportId": ?1 }}
             """)
-    long updateAreaReportId(String areaId, String reportId);
+  long updateAreaReportId(String areaId, String reportId);
 
-    @Query("""
+  @Query(
+      """
             { "userId": ?0 }
             """)
-    List<AreaEntity> findAllByUserId(String userId);
+  List<AreaEntity> findAllByUserId(String userId);
 
-    @Query("""
+  @Query(
+      """
             { '_id': { '$in': ?0 } }
             """)
-    List<AreaEntity> findByIdIn(List<String> areaIds);
+  List<AreaEntity> findByIdIn(List<String> areaIds);
 }

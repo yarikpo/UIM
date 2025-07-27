@@ -1,4 +1,3 @@
 package com.uim.map.layer.domain.core.service;
 
-public class LayerService {
-}
+public class LayerService {}

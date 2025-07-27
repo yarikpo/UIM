@@ -5,7 +5,7 @@ import com.uim.map.model.AreaDto;
 import com.uim.map.model.SelectAreaDto;
 
 public interface AreaApplicationProcessingService {
-    Area initializeArea(AreaDto areaDto);
+  Area initializeArea(AreaDto areaDto);
 
-    Area selectArea(Area area, SelectAreaDto selectAreaDto);
+  Area selectArea(Area area, SelectAreaDto selectAreaDto);
 }

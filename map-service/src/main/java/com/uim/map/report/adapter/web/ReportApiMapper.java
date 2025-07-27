@@ -9,9 +9,9 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface ReportApiMapper {
-    Report toReport(ReportDto reportDto);
+  Report toReport(ReportDto reportDto);
 
-    ReportResponse toReportResponse(Report report);
+  ReportResponse toReportResponse(Report report);
 
-    PdfInitialization toPdfInitialization(PdfInitializationDto pdfInitializationDto);
+  PdfInitialization toPdfInitialization(PdfInitializationDto pdfInitializationDto);
 }

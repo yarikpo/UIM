@@ -5,6 +5,7 @@ import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.ServletRequest;
 import jakarta.servlet.ServletResponse;
+import jakarta.servlet.http.HttpServletRequest;
 import java.io.IOException;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
@@ -22,7 +23,12 @@ public class AccountSecurityFilter extends GenericFilterBean {
   public void doFilter(
       ServletRequest servletRequest, ServletResponse servletResponse, FilterChain filterChain)
       throws IOException, ServletException {
-    accountPersistenceAdapter.createFromSecurityContext();
+    if (servletRequest instanceof HttpServletRequest) {
+      HttpServletRequest httpRequest = (HttpServletRequest) servletRequest;
+      if (!httpRequest.getRequestURI().contains("/public")) {
+        accountPersistenceAdapter.createFromSecurityContext();
+      }
+    }
     filterChain.doFilter(servletRequest, servletResponse);
   }
 }

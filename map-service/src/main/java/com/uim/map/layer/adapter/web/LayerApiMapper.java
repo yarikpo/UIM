@@ -6,5 +6,5 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface LayerApiMapper {
-    LayerResponse toLayerResponse(Layer layer);
+  LayerResponse toLayerResponse(Layer layer);
 }

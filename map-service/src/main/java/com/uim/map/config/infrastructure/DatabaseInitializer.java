@@ -9,14 +9,11 @@ import org.springframework.data.mongodb.core.MongoTemplate;
 @Configuration
 public class DatabaseInitializer {
 
-    @Value("${spring.data.mongodb.database}")
-    String databaseName;
+  @Value("${spring.data.mongodb.database}")
+  String databaseName;
 
-    @Bean
-    CommandLineRunner initDatabase(MongoTemplate mongoTemplate) {
-        return args -> {
-
-        };
-    }
-
+  @Bean
+  CommandLineRunner initDatabase(MongoTemplate mongoTemplate) {
+    return args -> {};
+  }
 }

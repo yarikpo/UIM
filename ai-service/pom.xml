@@ -20,6 +20,7 @@
         <!--        <springdoc-openapi.version>1.6.4</springdoc-openapi.version>-->
         <logstash-logback-encoder.version>7.1.1</logstash-logback-encoder.version>
         <maven.compiler.version>3.13.0</maven.compiler.version>
+        <fmt-maven-plugin.version>2.25</fmt-maven-plugin.version>
     </properties>
 
     <dependencies>
@@ -157,6 +158,22 @@
                     <source>21</source>
                     <target>21</target>
                 </configuration>
+            </plugin>
+            <plugin>
+                <groupId>com.spotify.fmt</groupId>
+                <artifactId>fmt-maven-plugin</artifactId>
+                <version>${fmt-maven-plugin.version}</version>
+                <configuration>
+                    <style>google</style>
+                </configuration>
+                <executions>
+                    <execution>
+                        <phase>validate</phase>
+                        <goals>
+                            <goal>check</goal>
+                        </goals>
+                    </execution>
+                </executions>
             </plugin>
         </plugins>
 

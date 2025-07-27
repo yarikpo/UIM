@@ -13,22 +13,24 @@ import software.amazon.awssdk.services.s3.S3Client;
 @Getter
 public class AwsConfig {
 
-    @Value("${aws.s3.access-key}")
-    private String accessKey;
-    @Value("${aws.s3.password}")
-    private String password;
-    @Value("${aws.region}")
-    private String region;
-    @Value("${aws.s3.bucket}")
-    private String bucket;
+  @Value("${aws.s3.access-key}")
+  private String accessKey;
 
-    @Bean
-    public S3Client s3Client() {
-        return S3Client.builder()
-                .region(Region.of(region))
-                .credentialsProvider(StaticCredentialsProvider.create(
-                        AwsBasicCredentials.create(accessKey, password)))
-                .build();
-    }
+  @Value("${aws.s3.password}")
+  private String password;
 
+  @Value("${aws.region}")
+  private String region;
+
+  @Value("${aws.s3.bucket}")
+  private String bucket;
+
+  @Bean
+  public S3Client s3Client() {
+    return S3Client.builder()
+        .region(Region.of(region))
+        .credentialsProvider(
+            StaticCredentialsProvider.create(AwsBasicCredentials.create(accessKey, password)))
+        .build();
+  }
 }

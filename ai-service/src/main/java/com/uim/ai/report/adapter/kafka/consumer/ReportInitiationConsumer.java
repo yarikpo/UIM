@@ -19,28 +19,28 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class ReportInitiationConsumer {
 
-    private final PromptDataValidator<CalculatedReport> promptDataValidator;
-    private final PromptGenerator<CalculatedReport> promptGenerator;
-    private final HtmlToPdfGenerator htmlToPdfGenerator;
-    private final KafkaEventProducer<CalculatedReport> kafkaEventProducer;
-    @Value("${spring.kafka.topics.pdf-generation-response}")
-    private String pdfGenerationResponseTopic;
+  private final PromptDataValidator<CalculatedReport> promptDataValidator;
+  private final PromptGenerator<CalculatedReport> promptGenerator;
+  private final HtmlToPdfGenerator htmlToPdfGenerator;
+  private final KafkaEventProducer<CalculatedReport> kafkaEventProducer;
 
-    @KafkaListener(topics = "${spring.kafka.topics.pdf-generation-request}",
-            groupId = "${spring.kafka.consumer.group-id}"
-    )
-    public void consume(ConsumerRecord<String, CalculatedReport> reportConsumerRecord) {
-        log.info("key: {}", reportConsumerRecord.key());
-        log.info("data: {}", reportConsumerRecord.value());
-        CalculatedReport report = reportConsumerRecord.value();
-        promptDataValidator.validate(report);
-        Prompt<CalculatedReport> prompt = promptGenerator.generate(report);
-        if (Prompt.GenerationType.HTML.equals(prompt.getGenerationType())) {
-            String url = htmlToPdfGenerator.generateByPrompt(prompt);
-            report.getReport().setUrl(url);
-            report.getReport().setStatus(ReportStatus.FORMED);
-            kafkaEventProducer.publish(reportConsumerRecord.key(), report, pdfGenerationResponseTopic);
-        }
+  @Value("${spring.kafka.topics.pdf-generation-response}")
+  private String pdfGenerationResponseTopic;
 
+  @KafkaListener(
+      topics = "${spring.kafka.topics.pdf-generation-request}",
+      groupId = "${spring.kafka.consumer.group-id}")
+  public void consume(ConsumerRecord<String, CalculatedReport> reportConsumerRecord) {
+    log.info("key: {}", reportConsumerRecord.key());
+    log.info("data: {}", reportConsumerRecord.value());
+    CalculatedReport report = reportConsumerRecord.value();
+    promptDataValidator.validate(report);
+    Prompt<CalculatedReport> prompt = promptGenerator.generate(report);
+    if (Prompt.GenerationType.HTML.equals(prompt.getGenerationType())) {
+      String url = htmlToPdfGenerator.generateByPrompt(prompt);
+      report.getReport().setUrl(url);
+      report.getReport().setStatus(ReportStatus.FORMED);
+      kafkaEventProducer.publish(reportConsumerRecord.key(), report, pdfGenerationResponseTopic);
     }
+  }
 }

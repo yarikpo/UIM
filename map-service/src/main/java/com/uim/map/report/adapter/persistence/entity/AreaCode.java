@@ -9,6 +9,6 @@ import org.springframework.data.mongodb.core.mapping.Field;
 @NoArgsConstructor
 @AllArgsConstructor
 public class AreaCode {
-    @Field(name = "code")
-    String code;
+  @Field(name = "code")
+  String code;
 }

@@ -11,11 +11,11 @@ import org.springframework.stereotype.Component;
 @Slf4j
 public class KafkaEventProducer<T> implements EventPublisher<T> {
 
-    private final KafkaTemplate<String, T> kafkaTemplate;
+  private final KafkaTemplate<String, T> kafkaTemplate;
 
-    @Override
-    public void publish(String key, T message, String topicName) {
-        kafkaTemplate.send(topicName, key, message);
-        log.info("Event {} has been published with body {}", message.getClass(), message);
-    }
+  @Override
+  public void publish(String key, T message, String topicName) {
+    kafkaTemplate.send(topicName, key, message);
+    log.info("Event {} has been published with body {}", message.getClass(), message);
+  }
 }

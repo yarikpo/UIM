@@ -8,17 +8,17 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface AreaPersistenceMapper {
-    AreaEntity toAreaEntity(AreaDto area);
+  AreaEntity toAreaEntity(AreaDto area);
 
-    Area toArea(AreaEntity areaEntity);
+  Area toArea(AreaEntity areaEntity);
 
-    AreaEntity toAreaEntity(Area area);
+  AreaEntity toAreaEntity(Area area);
 
-    default Point toPoint(com.uim.map.model.Point point) {
-        return new Point(point.getX(), point.getY());
-    }
+  default Point toPoint(com.uim.map.model.Point point) {
+    return new Point(point.getX(), point.getY());
+  }
 
-    default org.springframework.data.geo.Point toPoint(Point point) {
-        return new org.springframework.data.geo.Point(point.getX(), point.getY());
-    }
+  default org.springframework.data.geo.Point toPoint(Point point) {
+    return new org.springframework.data.geo.Point(point.getX(), point.getY());
+  }
 }

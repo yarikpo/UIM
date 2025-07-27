@@ -9,6 +9,6 @@ import org.springframework.http.HttpStatusCode;
 @Getter
 @AllArgsConstructor
 public class AppException extends RuntimeException {
-    private final String reason;
-    private final HttpStatusCode status;
+  private final String reason;
+  private final HttpStatusCode status;
 }

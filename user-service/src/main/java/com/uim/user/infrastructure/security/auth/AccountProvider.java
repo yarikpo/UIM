@@ -27,8 +27,8 @@ public class AccountProvider {
         ((Jwt) (SecurityContextHolder.getContext().getAuthentication().getPrincipal())).getClaims();
     return new Account.Builder()
         .id(id)
-        .name(claims.getOrDefault("cognito:username", null).toString())
-        .email(claims.getOrDefault("email", null).toString())
+        .name(claims.getOrDefault("cognito:username", "").toString())
+        .email(claims.getOrDefault("email", "").toString())
         .createdAt(LocalDateTime.now())
         .updatedAt(LocalDateTime.now())
         .build();

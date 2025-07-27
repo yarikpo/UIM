@@ -8,11 +8,11 @@ import org.mapstruct.Mapper;
 
 @Mapper(componentModel = "spring")
 public interface LayerPersistenceMapper {
-    LayerEntity toLayerEntity(LayerDto layerDto);
+  LayerEntity toLayerEntity(LayerDto layerDto);
 
-    Layer toLayer(LayerEntity layerEntity);
+  Layer toLayer(LayerEntity layerEntity);
 
-    default org.springframework.data.geo.Point toPoint(Point point) {
-        return new org.springframework.data.geo.Point(point.getX(), point.getY());
-    }
+  default org.springframework.data.geo.Point toPoint(Point point) {
+    return new org.springframework.data.geo.Point(point.getX(), point.getY());
+  }
 }
