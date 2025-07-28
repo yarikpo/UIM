@@ -10,13 +10,13 @@ public interface AreaRepository extends MongoRepository<AreaEntity, String> {
 
   @Query(
       """
-            { "_id": ?0, "reportId": null }
+            { "_id": ?0, "reportId": null, "userId": ?2 }
             """)
   @Update(
       """
             { "$set": { "reportId": ?1 }}
             """)
-  long updateAreaReportId(String areaId, String reportId);
+  long updateAreaReportId(String areaId, String reportId, String userId);
 
   @Query(
       """
@@ -26,7 +26,7 @@ public interface AreaRepository extends MongoRepository<AreaEntity, String> {
 
   @Query(
       """
-            { '_id': { '$in': ?0 } }
+            { '_id': { '$in': ?0 }, 'userId': ?1 }
             """)
-  List<AreaEntity> findByIdIn(List<String> areaIds);
+  List<AreaEntity> findByIdIn(List<String> areaIds, String userId);
 }

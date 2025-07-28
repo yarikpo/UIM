@@ -60,7 +60,9 @@ public class AreaPersistenceAdapter implements AreaDao, AreaProcessingDao {
 
   @Override
   public void updateAreaReport(String areaId, String reportId) {
-    if (areaRepository.updateAreaReportId(areaId, reportId) == 0L) {
+    if (areaRepository.updateAreaReportId(
+            areaId, reportId, securityUtils.getCurrentUserId().toString())
+        == 0L) {
       log.warn("area {} wasn't changed due to existing reportId", areaId);
     }
   }
@@ -73,6 +75,8 @@ public class AreaPersistenceAdapter implements AreaDao, AreaProcessingDao {
 
   @Override
   public List<Area> findAreasByIds(List<String> areaIds) {
-    return areaRepository.findByIdIn(areaIds).stream().map(areaMapper::toArea).toList();
+    return areaRepository.findByIdIn(areaIds, securityUtils.getCurrentUserId().toString()).stream()
+        .map(areaMapper::toArea)
+        .toList();
   }
 }
