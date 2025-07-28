@@ -119,7 +119,7 @@ class ReportControllerIntegrationTest extends AbstractIntegrationTest {
                 .getContentAsString(),
             ReportResponse.class);
 
-    report.setLayers(List.of(new LayerCode(layerResponse.getSelf().toString())));
+    report.setLayers(List.of(new LayerCode(layerResponse.getSelf())));
     // populate layer with areas and layers
     reportResponse =
         objectMapper.readValue(

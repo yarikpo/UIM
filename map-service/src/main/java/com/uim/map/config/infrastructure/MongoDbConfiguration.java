@@ -7,8 +7,5 @@ import org.springframework.context.annotation.Configuration;
 @RequiredArgsConstructor
 public class MongoDbConfiguration {
 
-  //    @Bean // TODO create replica sets to make transactions work
-  //    MongoTransactionManager transactionManager(MongoDatabaseFactory dbFactory) {
-  //        return new MongoTransactionManager(dbFactory);
-  //    }
+  // TODO create replica sets to make transactions work
 }
